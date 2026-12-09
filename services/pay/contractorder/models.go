@@ -265,6 +265,68 @@ type ContractInfo struct {
 	// 格式规则：string[1,512]，JSON格式。
 	// 业务规则：签约拓展参数，仅与抖音支付线下约定后使用。
 	ContractExt string `json:"contract_ext,omitempty"`
+	// 字段含义：周期扣款参数。
+	// 格式规则：object。
+	// 业务规则：抖音支付根据传入参数向用户展示信息，并对发起扣款的时间、金额、次数等规则做相应限制；周期扣款业务「正价期参数」必传，存在首期或体验期优惠活动时「优惠期参数」必传；若不能满足业务场景诉求，请联系运营线下申请。
+	// 示例：{"normal_period_info":{"period_type":"MONTH","period_count":1,"renew_amount":{"currency":"CNY","total":1990}},"discount_period_info":{"discount_activity_type":"TRIAL_OFFER","discount_period_type":"DAY","discount_period_count":7,"discount_amount":{"currency":"CNY","total":200}}}。
+	PeriodRuleInfo *PeriodRuleInfo `json:"period_rule_info,omitempty"`
+}
+
+// PeriodRuleInfo 周期扣款参数
+type PeriodRuleInfo struct {
+	// 字段含义：正价期参数。
+	// 格式规则：object。
+	// 业务规则：period_rule_info 存在时必填，用户签约完成后正价期的周期与续费金额参数。
+	// 示例：{"period_type":"MONTH","period_count":1,"renew_amount":{"currency":"CNY","total":1990}}。
+	NormalPeriodInfo *NormalPeriodInfo `json:"normal_period_info,omitempty"`
+	// 字段含义：优惠期参数。
+	// 格式规则：object。
+	// 业务规则：用户首次购买商品，存在与正价续费金额或周期不同的优惠活动时必填。
+	// 示例：{"discount_activity_type":"TRIAL_OFFER","discount_period_type":"DAY","discount_period_count":7,"discount_amount":{"currency":"CNY","total":200}}。
+	DiscountPeriodInfo *DiscountPeriodInfo `json:"discount_period_info,omitempty"`
+}
+
+// NormalPeriodInfo 正价期参数
+type NormalPeriodInfo struct {
+	// 字段含义：正价周期类型。
+	// 格式规则：string[1,16]。
+	// 业务规则：DAY：扣款周期按天计算，间隔固定天数周期的自动续费；MONTH：扣款周期按自然月计算，季度=3个月，年度=12个月；与正价周期数结合确定扣款周期。
+	// 示例：MONTH。
+	PeriodType string `json:"period_type,omitempty"`
+	// 字段含义：正价周期。
+	// 格式规则：int，正整数且≥1。
+	// 业务规则：与正价周期类型结合确定扣款周期，例如 period_type=DAY、period_count=30 表示自签约成功日期起每隔30天可进行一次自动续费。
+	// 示例：1。
+	PeriodCount int64 `json:"period_count,omitempty"`
+	// 字段含义：正价续费金额。
+	// 格式规则：object，金额单位为分。
+	// 业务规则：自动续费扣款的正价金额，即续费扣款的最大金额。
+	// 示例：{"currency":"CNY","total":1990}。
+	RenewAmount *Amount `json:"renew_amount,omitempty"`
+}
+
+// DiscountPeriodInfo 优惠期参数
+type DiscountPeriodInfo struct {
+	// 字段含义：优惠活动类型。
+	// 格式规则：string[1,32]。
+	// 业务规则：FIRST_TIME_OFFER：首期优惠活动，优惠期与扣款周期相同，例如连续包月会员的首月优惠；TRIAL_OFFER：体验期优惠活动，优惠期与扣款周期不同，例如连续包月会员但前7天2元。
+	// 示例：TRIAL_OFFER。
+	DiscountActivityType string `json:"discount_activity_type,omitempty"`
+	// 字段含义：优惠期周期类型。
+	// 格式规则：string[1,16]。
+	// 业务规则：DAY：优惠期按天计算；MONTH：优惠期按自然月计算，首季优惠=3个月，首年优惠=12个月；与优惠期周期数结合确定优惠周期。
+	// 示例：DAY。
+	DiscountPeriodType string `json:"discount_period_type,omitempty"`
+	// 字段含义：优惠期周期数。
+	// 格式规则：int，正整数且≥1；当 discount_period_type=DAY 时必须≥7（即优惠周期最少为7天）。
+	// 业务规则：与优惠期周期类型结合确定优惠周期，例如 discount_period_type=DAY、discount_period_count=7 表示前7天的体验优惠活动。
+	// 示例：7。
+	DiscountPeriodCount int64 `json:"discount_period_count,omitempty"`
+	// 字段含义：优惠期金额。
+	// 格式规则：object，金额单位为分。
+	// 业务规则：用户购买商品的优惠期价格。
+	// 示例：{"currency":"CNY","total":200}。
+	DiscountAmount *Amount `json:"discount_amount,omitempty"`
 }
 
 type PayResultNotifyBody struct {
