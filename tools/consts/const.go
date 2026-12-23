@@ -6,6 +6,9 @@ import "time"
 const (
 	DouyinPayServer              = "https://api.douyinpay.com"
 	DouyPayServer                = "https://api.doupay.com"
+	UlpayServer                  = "https://api.ulpay.com"
+	UnionMarkPayPath             = "/api-gateway-bytepay/bytepay/bizfund/union_mark_pay"
+	QueryFundTradeOrderPath      = "/api-gateway-bytepay/bytepay/bizfund/query_fund_trade_order"
 	AppPrepayPath                = "/v1/trade/transactions/app"
 	ClosePath                    = "/v1/trade/transactions/out-trade-no/{out_trade_no}/close"
 	QueryByIdPath                = "/v1/trade/transactions/id/{transaction_id}"
@@ -97,7 +100,8 @@ const (
 
 // 常用 ContentType
 const (
-	ApplicationJSON = "application/json"
+	ApplicationJSON           = "application/json"
+	ApplicationFormURLEncoded = "application/x-www-form-urlencoded"
 )
 
 // 请求报文签名相关常量
