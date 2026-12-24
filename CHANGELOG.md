@@ -4,6 +4,11 @@
 
 ClientVersion 每次sdk升级，需要更新版本号
 
+v1.0.10 - 2026-12-09
+--------------------
+* 下单并签约接口新增周期扣款参数（period_rule_info），直连与服务商同步支持正价期、优惠期规则配置
+* 升级 SDK ClientVersion 至 GO-v1.0.10
+
 v1.0.9 - 2026-11-04
 --------------------
 * 新增唤起收银台信息查询接口（services.cashier.ApiCashierService.QueryInvokeInfo），支持根据 mchid、prepayid、ext_info 查询唤起抖音支付收银台链接
