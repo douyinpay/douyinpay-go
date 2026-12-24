@@ -4,6 +4,14 @@
 
 ClientVersion 每次sdk升级，需要更新版本号
 
+v1.0.11 - 2026-12-24
+--------------------
+* 新增内部商户客户端（client.NewInternalMerchantClient / InternalMerchantClient），基于商户证书、私钥与平台证书初始化，支持本地 SM2 加签与平台证书验签，不托管证书下载
+* 新增 CERT 表单加签能力（BuildCERTForm / BuildCERTFormFields / EncodeWithSigner / VerifyResponse），签名采用分离式 PKCS#7 SignedData（SM2/SM3）封装，请求 sign_type=CERT
+* 新增资金交易联合标记支付接口（services.markpay.ApiMarkPayService.UnionMarkPay）与资金交易订单查询接口（services.markpay.ApiMarkPayService.QueryFundTradeOrder），路由至 ulpay 网关
+* 新增 markpay 业务请求/响应模型，以及 UlpayServer、UnionMarkPayPath、QueryFundTradeOrderPath 常量
+* 升级 SDK ClientVersion 至 GO-v1.0.11
+
 v1.0.10 - 2026-12-09
 --------------------
 * 下单并签约接口新增周期扣款参数（period_rule_info），直连与服务商同步支持正价期、优惠期规则配置
